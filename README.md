@@ -1,4 +1,4 @@
-Arleska NUr Aprily (1251170093)
+Arleska Nur Aprily (1251170093)
 # SQL Stored Procedures
 ## Apa itu Stored Procedures?
 Prosedur yang disimpan adalah kode SQL precompil yang dapat disimpan dan digunakan kembali.
