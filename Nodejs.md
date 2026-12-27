@@ -676,3 +676,452 @@ system-message {
 }
 </style>
 ```
+## Menambah Ruang Obrolan 
+Mari kita tambahkan kemampuan untuk membuat dan bergabung dengan ruang obrolan yang berbeda. Pertama perbarui server:
+```Node.js
+// Di app.js, tambahkan penanganan room
+const rooms = new Set(['general', 'random']);
+
+io.on('connection', (socket) => {
+  // ... kode yang sudah ada ...
+
+  // Bergabung ke sebuah room
+  socket.on('join room', (room) => {
+    // Keluar dari semua room kecuali room bawaan socket
+    socket.rooms.forEach(r => {
+      if (r !== socket.id) {
+        socket.leave(r);
+        socket.emit('left room', r);
+      }
+    });
+
+    // Bergabung ke room baru
+    socket.join(room);
+    socket.emit('joined room', room);
+
+    // Beri tahu pengguna lain di dalam room
+    socket.to(room).emit('room message', {
+      username: 'System',
+      message: `${socket.username} has joined the room`,
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // Menangani pembuatan room
+  socket.on('create room', (roomName) => {
+    if (!rooms.has(roomName)) {
+      rooms.add(roomName);
+      io.emit('room created', roomName);
+    }
+  });
+
+  // Mengubah handler pesan agar dikirim ke room
+  socket.on('chat message', (data) => {
+    const room = Array.from(socket.rooms).find(r => r !== socket.id) || 'general';
+    io.to(room).emit('chat message', {
+      username: socket.username,
+      message: data.message,
+      timestamp: new Date().toISOString(),
+      room: room
+    });
+  });
+}); 
+```
+Perbarui klien untuk menangani kamar:
+```Node.js
+<div id="chat-container">
+    <div id="sidebar">
+        <h3>Rooms</h3>
+        <ul id="room-list">
+            <li class="room active" data-room="general">General</li>
+            <li class="room" data-room="random">Random</li>
+        </ul>
+        <div id="create-room">
+            <input type="text" id="new-room" placeholder="New room name" />
+            <button id="create-room-btn">Create Room</button>
+        </div>
+    </div>
+    <div id="chat-area">
+        <div id="messages"></div>
+        <form id="form">
+            <input id="input" autocomplete="off" />
+            <button>Send</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Penanganan  room
+    const roomList = document.getElementById('room-list');
+    const newRoomInput = document.getElementById('new-room');
+    const createRoomBtn = document.getElementById('create-room-btn');
+    let currentRoom = 'general';
+
+    // Bergabung ke room saat mengklik room di daftar
+    roomList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('room')) {
+            const room = e.target.dataset.room;
+            socket.emit('join room', room);
+            currentRoom = room;
+            document.querySelectorAll('.room').forEach(r => r.classList.remove('active'));
+            e.target.classList.add('active');
+        }
+    });
+
+    // Membuat room baru
+    createRoomBtn.addEventListener('click', () => {
+        const roomName = newRoomInput.value.trim();
+        if (roomName && !document.querySelector(`[data-room="${roomName}"]`)) {
+            socket.emit('create room', roomName);
+            newRoomInput.value = '';
+        }
+    });
+
+        // Menangani pembuatan room baru
+    socket.on('room created', (roomName) => {
+        const roomItem = document.createElement('li');
+        roomItem.className = 'room';
+        roomItem.dataset.room = roomName;
+        roomItem.textContent = roomName;
+        roomList.appendChild(roomItem);
+    });
+
+    // Menangani konfrimasi bergabung ke room
+    socket.on('joined room', (room) => {
+        const item = document.createElement('li');
+        item.className = 'system-message';
+        item.textContent = `You joined ${room}`;
+        messages.appendChild(item);
+        currentRoom = room;
+        messages.scrollTop = messages.scrollHeight;
+    });
+
+    // Menangani pesan room
+    socket.on('room message', (data) => {
+        const item = document.createElement('li');
+        item.className = 'system-message';
+        item.textContent = data.message;
+        messages.appendChild(item);
+        messages.scrollTop = messages.scrollHeight;
+    });
+</script>
+
+<style>
+#chat-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#sidebar {
+    width: 250px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+}
+
+#chat-area {
+    flex: 1;
+    padding: 20px;
+}
+
+.room {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin: 4px 0;
+}
+
+.room:hover {
+    background-color: #e9e9e9;
+}
+
+.room.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#create-room {
+    margin-top: 20px;
+}
+
+#new-room {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+#create-room-btn {
+    width: 100%;
+    padding: 8px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#create-room-btn:hover {
+    background-color: #45a049;
+}
+</style>
+```
+## Menambahkan Indikator Daftar Pengguna dan Mengetik
+Mari kita tingkatkan obrolan kami dengan daftar pengguna dan indikator pengetikan. Pertama, perbarui server untuk melacak pengguna dan status mengetik:
+```Node.js
+// Di app.js, lacak pengguna dan status mengetik
+const usersInRooms = new Map();
+const typingUsers = new Map();
+
+io.on('connection', (socket) => {
+   // ... Kode yang sudah ada ...
+
+   // Menginisialisasi data pengguna
+   socket.on('join room', (room) => {
+     // ... kode yang sudah ada ...
+
+     // Menganalisasi data pengguna untuk room tersebut
+     if (!usersInRooms.has(room)) {
+         usersInRooms.set(room, new Map());
+         typingUsers.set(room, new Set());
+     }
+
+     // Menambahkan pengguna ke room
+     usersInRooms.get(room).set(socket.id, {
+         username: socket.username,
+         id: socket.id
+     });
+    
+     // Mengirim daftar pengguna yang diperbarui ke room
+     updateUserList(room);
+   });
+
+   // Menangani status mengetik
+   socket.on('typing', (isTyping) => {
+     const room = Array.from(socket.rooms).find(r => r !== socket.id);
+     if (!room) return;
+    
+     if (isTyping) {
+         typingUsers.get(room).add(socket.username);
+     } else {
+         typingUsers.get(room).delete(socket.username);
+     }
+    
+     // Memberitahu room tentang pengguna yang sedang mengetik
+     io.to(room).emit('typing users', Array.from(typingUsers.get(room)));
+   });
+
+   // Menangani pemutusan koneksi
+   socket.on('disconnect', () => {
+     // Menghapus dari semua
+     Array.from(usersInRooms.entries()).forEach(([room, users]) => {
+         if (users.has(socket.id)) {
+            users.delete(socket.id);
+            typingUsers.get(room)?.delete(socket.username);
+            updateUserList(room);
+         }
+     }
+   });
+   });
+
+   // Fungsi bantu untuk memperbarui daftar pengguna pada sebuah room
+   function updateUserList(room) {
+     const users = Array.from(usersInRooms.get(room)?.values() || []);
+     io.to(room).emit('user list', {
+         room: room,
+         users: users.map(u => ({
+            username: u.username,
+            isTyping: typingUsers.get(room)?.has(u.username) || false
+         }))
+     });
+   }
+   });
+}); 
+```
+Memperbarui klien untuk menampilkan daftar pengguna dan menangani indikator pengetikan:
+```Node.js
+<div id="chat-container">
+  <div id="sidebar">
+    <h3>Rooms</h3>
+    <ul id="room-list">
+     <!-- Daftar room akan diisi di sini -->
+    </ul>
+    <div id="create-room">
+     <input type="text" id="new-room" placeholder="New room name" />
+     <button id="create-room-btn">Create Room</button>
+    </div>
+    <h3>Users in Room</h3>
+    <ul id="user-list">
+     <!-- Daftar pengguna akan diisi di sini -->
+    </ul>
+  </div>
+  <div id="chat-area">
+    <div id="typing-indicator"></div>
+    <div id="messages"></div>
+    <form id="form">
+     <input id="input" autocomplete="off" placeholder="Type a message..." />
+     <button>Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+   // ... kode yang sudah ada ...
+
+   const userList = document.getElementById('user-list');
+   const typingIndicator = document.getElementById('typing-indicator');
+   const messageInput = document.getElementById('input');
+   let typingTimeout;
+
+   // Menangani event mengetik
+   messageInput.addEventListener('input', () => {
+     // Pengguna sedang mengetik
+     if (!typingTimeout) {
+         socket.emit('typing', true);
+     }
+    
+     // Menghapus timeout sebelumnya
+     clearTimeout(typingTimeout);
+    
+     // Mengatur timeout untuk menandakan pengguna berhenti mengetik
+     typingTimeout = setTimeout(() => {
+         socket.emit('typing', false);
+         typingTimeout = null;
+     }, 1000);
+   });
+
+   // Menangani pengiriman formulir
+   form.addEventListener('submit', (e) => {
+     e.preventDefault();
+     if (messageInput.value.trim()) {
+         socket.emit('chat message', {
+            message: messageInput.value,
+            room: currentRoom
+         });
+         messageInput.value = '';
+        
+         // Menghapus status mengetik
+         if (typingTimeout) {
+            clearTimeout(typingTimeout);
+            typingTimeout = null;
+            socket.emit('typing', false);
+         }
+     }
+   });
+
+   // Memperbarui daftar pengguna
+   socket.on('user list', (data) => {
+     if (data.room === currentRoom) {
+         userList.innerHTML = '';
+         data.users.forEach(user => {
+            const userItem = document.createElement('li');
+            userItem.textContent = user.username;
+            if (user.isTyping) {
+               userItem.innerHTML += ' <span class="typing">typing...</span>';
+            }
+            userList.appendChild(userItem);
+         });
+     }
+   });
+
+   // Memperbarui indikator mengetik
+   socket.on('typing users', (usernames) => {
+     const typingUsers = usernames.filter(u => u !== currentUsername);
+     if (typingUsers.length > 0) {
+         typingIndicator.textContent = `${typingUsers.join(', ')} ${typingUsers.length > 1 ? 'are' : 'is'} typing...`;
+         typingIndicator.style.display = 'block';
+     } else {
+         typingIndicator.style.display = 'none';
+     }
+   });
+</script>
+
+<style>
+   /* Tamabahkan ke style yang sudah ada */
+   #typing-indicator {
+         color: #666;
+         font-style: italic;
+         font-size: 0.9em;
+         padding: 5px 10px;
+         display: none;
+   }
+
+   .typing {
+         color: #666;
+         font-size: 0.8em;
+         font-style: italic;
+   }
+
+   #user-list {
+         list-style: none;
+         padding: 0;
+         margin: 10px 0;
+   }
+
+   #user-list li {
+         padding: 5px 10px;
+         border-radius: 3px;
+         margin: 2px 0;
+   }
+
+   #user-list li:hover {
+         background-color: #f0f0f0;
+   }
+</style>
+```
+
+## Ikhtisar API Sisi Klien
+Socket API sisi klien menyediakan metode untuk
+  - `io()`-Menghubungkan ke server
+  - `socket.emit()`-Mengirimkan acara ke server
+  - `socket.on()`-Mendengarkan acara dari server
+  - `socket.disconnect()-Disconnects dari server
+
+## Acara Socket.IO
+Socket.IO menggunakan arsitektur berbasis acara untuk berkomunikasi. Berikut adalah beberapa peristiwa penting:
+
+### Acara Built-in
+  - `connect`-Dipicu saat koneksi berhasi terjalin
+  - `disconnect`-Dipicu saat koneksi terputus
+  - `error`-Dipicu saa terjadi error
+  - `reconnect`-Dipicu saat penyambungan ulang berhasil
+  - `reconnect-attempt`-Dipicu saat mencoba menyambung ulang
+
+## Socket.IO Middleware
+Socket.IO memungkinkan anda untuk menentukan fungsi middleware untuk otentikasi dan tujuan lainnya:
+```Node.js
+const io = new Server(server);
+
+// Middleware untuk autentikasi
+io.use((socket, next) => {
+  const token = socket.handshake.auth.token;
+  
+  if (!token) {
+    return next(new Error('Authentication error: Token missing'));
+  }
+  
+  // Memverifikasi token (contoh menggunakan JWT)
+  try {
+    const user = jwt.verify(token, 'your-secret-key');
+    socket.user = user;
+    next();
+  } catch (error) {
+    next(new Error('Authentication error: Invalid token'));
+  }
+});
+
+io.on('connection', (socket) => {
+  console.log(`Pengguna terautentikasi terhubung: ${socket.user.username}`);
+}); 
+```
+## Socket.IO vs WebSockets Asli
+| Fitur | Socket.IO | WebSocket Bawaan |
+|---|---|---|
+| Mekanisme Fallback | Ya(HTTP long-polling, dll.) | Tidak |
+| Koneksi ulang otomatis | Ya | Tidak (harus menerapkan) |
+| Penyiaran | Built | Implementasi manual |
+| Kmar/Nama | Built-in | implementasi manual |
+| Dukungan Browser | Semua Browser | Browser modern saja |
+| Ukuran paket | Lebih besar (adorloklub overhead | Lebih kecil |
+| Data Biner | Didukung | Didukung |
+Socket.IO lebih disukai ketika anda membutuhkan keandalan, kompabilitas, dan fitur tingkat yang lebih tinggi, sementara WebSockets asli lebih ringan dan memiliki lebih sedikit overhead.
