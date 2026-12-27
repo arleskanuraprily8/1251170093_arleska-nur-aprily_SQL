@@ -339,9 +339,17 @@ Factory tidak wajib membuat objek baru, ia dapat mengembalikan objek lama atau o
 Dart. (n.d.).*Constructors*.Retrived December 27,26,from https://dart.dev/language/constructors
 W3Schools. (n.d.).*Dartfactoryconstructors*.Retrived December 27, 2026,from https://www.w3schools.com/dart/dart_factory_constructorts.php
 
-# Dart Getter and Setters
+---
+date: 2026-12-24 09:00:00 +0700
+title: Dart Factory Constructor
+group: Dart
+sort: 1
+terms: Progamming
+owner: Arleska Nur Aprily
+description: Pengertian, contoh, keamanan, dan penggunaan getter dan setter pada Dart
+---
 
-## Dart Getters dan Setters
+## General
 **Getter** adalah metode khusus yang membaca nilai.
 
 **Setter** adalah metode khusu yang mengubah nilai.
@@ -350,7 +358,9 @@ Dari luar, getter dan setter terlihat seperti bidang normal.
 
 Anda menggunakannya tanpa tanda kurung `()`.
 
-Anda membuat goteri dengan `get` kata kunci:
+
+## Attribute
+Getter dibuat dengan `get` kata kunci:
 
 **Contoh**
 ```dart
@@ -370,13 +380,10 @@ void main() {
   print(person.fullNmae);
 }
 ```
-Hasil:
-
-John Doe
 
 Perhatikan bahawa kami menulis `person.fullName`, tidak `person.fullName()`.
 
-## Properti yang Dipasang
+### Properti yang Dipasang
 Seorang pemula tidak menyimpan nilai.
 
 Ini menghitung nilai setiap kali anda membacanya.
@@ -401,13 +408,8 @@ void main() {
   print(rect.area);
 }
 ```
-Hasil:
 
-20.0
-
-50.0
-
-## Bidang Pribadi
+### Bidang Pribadi
 Nama yang dimulai dengan underscore `_` adalh pribadi.
 
 Di Dart, pribadi berarti pribadi ke **perpustakaan**
@@ -439,9 +441,6 @@ void mai () {
   print(account.balance);
 }
 ```
-Hasil:
-
-150.0
 
 **Catatan:** Dart tidak memiliki `private` atau `public` kata kunci.
 
@@ -462,19 +461,9 @@ void main () {
   account.balance = 1000;
 }
 ```
-Hasil:
+Krena tidak ada setter untuk `balance`, perintah `account.balane = 1000;` akan menimbukan error
 
-main.dart:9:11: Error: The setter 'balance' isn't defined for the type 'BankAccount'.
-
-  - 'BankAccount' is from 'main.dart'.
-
-Try correcting the name to the name of an existing setter, or defining a setter or field named 'balance'.
-
-  account.balance = 1000;
-
-          ^^^^^^^
-
-## Setter
+### Setter
 Anda membuat setter dengan `set` kata kunci.
 
 Setter memiliki tepat satu parameter: nilai baru.
@@ -500,15 +489,10 @@ void main () {
   print(temp.fahreinheit);
 }
 ```
-Hasil:
-
-100.0
-
-212.0
 
 Getter dan setter memiliki nama yang sama, `fahrenheit`.
 
-## Periksa nilai dalam Setter
+### Periksa nilai dalam Setter
 Setter adalah tempat yang baik untuk memerikasa nilai sebelum Anda menyimpannya.
 
 Ini disebut **validasi**.
@@ -543,16 +527,122 @@ void main () {
   print(person.age);
 }
 ```
-Hasil:
 
-30
-
-Age cannot be negative
-
-50
-
-**Tip:** Hanya menulis getter dan setter ketika mereka melakukan sesuatu yang berguna.
+**Catatan:** Hanya menulis getter dan setter ketika mereka melakukan sesuatu yang berguna.
 
 Jika getter dan setter hanya membaca dan menulis bidang, bidang publik lebih sederhana.
 
-## 5 Contoh lainnya
+## Example
+
+### Code Snippet 1: Getter nama
+```dart
+class Siswa {
+  String nama = 'Sari';
+
+  String get sapaan => 'Halo, $nama';
+}
+
+void main() {
+  var siswa = Siswa();
+  print(siswa.sapaan); // Halo, Sari
+}
+```
+
+### Code Snippet 2: Menghitung luas persegi
+```dart
+calss Persegi {
+  int sisi = 4;
+
+  int get luas => sisi * sisi;
+}
+
+void main() {
+  var persegi = Persegi();
+  print(persegi.luas; //16
+}
+```
+
+### Code Snippet 3: Setter sederhana
+```dart 
+class Buku {
+  String _judul = '';
+
+  String get judul => _judul;
+
+  set judul(String nilai) {
+    _judul =nilai;
+  }
+}
+
+void main() {
+  var buku = Buku();
+  buku.judul ='Belajar Dart';
+  print(buku.judul); // Belajar Dart
+}
+```
+
+### Code Snippet 4: Setter dengan pemeriksaan 
+```dart
+class Nilai {
+  int _angka = 0;
+
+  int get angka => _angka;
+
+  set angka(int nilaiBaru) {
+    if (nilaiBaru .= 0 && nilai Baru <= 100) {
+      _angka = nilaiBaru;
+    }
+  }
+}
+
+void main() {
+  var nilai = Nilai();
+  nilai.angka = 85;
+  nilai.angka=150; // ditolak
+  print(nilai.angka); // 85
+}
+```
+
+### Code Snippet 5: bernilai benar atau salah
+```dart
+class Stok {
+  int jumlah = 0;
+
+  bool get habis => jumlah == 0;
+}
+
+void main() {
+  var stok = Stok();
+  print(stok,habis); // true
+
+  stok.jumlah = 10;
+  print(stok.habis); //false
+}
+```
+
+## Security and Privacy
+- Gunakan field privasi dan setter dengan validasi agar data tidak diisi nilai yang tidak sah.
+- Privasi `_` di Dart hanya membatasi akses antar perpustakaan dalam kode. Ini bukan pengodean, sehingga data sensitif tetap harus dilindungi dengan cara lain.
+
+## Technical Summary
+Getter dan setter diakses seperti field, tetapi menjalankan kode. Getter terhitung dijalankan setiap kali dibaca. Filed `final hanya meiliki getter bawaan, sedangkan field biasa memiliki getter dan setter bawaan.
+
+## Specification
+| Aspek | Getter | Setter |
+|---|---|---|
+| Kata kunci | `get` | `set` |
+| Parameter | Tidak ada | Tepat satu
+| Pemanggilan | `objek,nam` | `objek.nam = nilai` |
+
+## Compatibility
+| Teknologi | Dukungan | Keterangan |
+|---|---|---|
+| Dart dan Flutter | Ya | Fitur bawaan bahasa |
+|Kotlin | Ya | Properti dengan `get()` dan `set()` |
+| C# | Ya | Sintaksis property |
+| JavaScript | Ya | Kata kunci `get` dan `set` |
+| Javs | Konsep serupa | Metode `getX()` dan `setX()` |
+
+## Reference 
+Dart.(n.d.).*Methods*.Retrived December 27,2026,from https://dart.dev/language/methods
+W3Schools.(n.d.).*Dart getter and Setter*.Retrived December 27,2026,from https://www.w3schools.com/dart/dart_getters_setters.php
