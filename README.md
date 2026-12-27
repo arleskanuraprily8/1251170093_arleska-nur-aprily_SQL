@@ -342,12 +342,14 @@ Mesin basis data melewati isi komntar saat menjalankan perintah, sehingga koment
 
 ## Specifications
 | Aspek | Keterangan |
+|---|---|
 | Standar bahasa |ISO/IEC 9075 (SQL) |
 | Satu baris | `-- teks` |
 | Banyak baris | `/* teks */` |
 
 ## Compatibility
-| Sistem | `--` | `/* */` |
+| Sistem | `--` | `/* */` | Catatan |
+|---|---|---|---|
 | SQL Server | Ya | Ya | Mendukung Komentar bersarang |
 | MySQL | Ya | Ya | Perlu spasi setelah `--`, juga mendukung `#` |
 | MariaDB | Ya | Ya | Mirip dengan MySQL |
@@ -362,8 +364,17 @@ Mesin basis data melewati isi komntar saat menjalankan perintah, sehingga koment
 Oracle.(n.d.).*Comments*.MySQL8.0 Reference Manual.Retrieved December 27,2026,from https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/comments.html
 W3School.(n.d.).*SQLcomments*>Retrieved December 27,2026,from https://www.w3school.com/sql/sql_comments.asp
 
-# SQL Operators
-##Operator SQL
+---
+date: 2026-12-24 09:00:00 +0700
+title: SQL Operators
+group: SQL
+sort: 1
+terms: Progamming
+owner: Arleska Nur Aprily
+description: Pengertian, Jenis, dan contoh penggunaan operator pada SQL
+---
+
+## General
 Operator SQL adalah kata kunci dan simbol yang digunakan untuk melakukan operasi dengan nilai data.
 
 Operator SQL digunakan dalam pernyataan SQL seperti `SELCT`, `WHERE`, `LIKE`, dan seterusnya.
@@ -375,7 +386,9 @@ Operator SQL dikategorikan ke dalam jenis berikut:
   - Operator Bitwise
   - Operator Logis
 
-## Operator Aritmatika SQL
+## Attribute
+
+### Operator Aritmatika SQL
 | Operator | Deskripsi | 
 |---|---|
 | `+` | Penjumlahan |
@@ -384,7 +397,7 @@ Operator SQL dikategorikan ke dalam jenis berikut:
 | `/` | Pembagian |
 | `%` | Modulus |
 
-## Operator Perbandingan SQL
+### Operator Perbandingan SQL
 | Operator | Deskripsi |
 |---|---|
 | `=` | Sama dengan |
@@ -394,7 +407,7 @@ Operator SQL dikategorikan ke dalam jenis berikut:
 | `<=` | Lebih kecil atau sama dengan |
 | `<>` | Tidak atau sama dengan |
 
-## Operator Gabungan SQL 
+### Operator Gabungan SQL 
 | Operator | Deskripsi |
 |---|---|
 | `+=` | Tambah lalu simpan |
@@ -406,7 +419,7 @@ Operator SQL dikategorikan ke dalam jenis berikut:
 | `^=` | Bitwise XOR (OR eksklusif) lalu simpan |
 | `\|=` | Bitwise OR lalu simpan |
 
-## Operator SQL Bitwise
+### Operator SQL Bitwise
 | Operator | Deskripsi | 
 |---|---|
 | `&` | AND bitwise |
@@ -414,7 +427,7 @@ Operator SQL dikategorikan ke dalam jenis berikut:
 | `^` | OR eksklusif (XOR) bitwise | 
 | `~` | Not bitwisw |
 
-## Operator Logika SQL
+### Operator Logika SQL
 | Operator | Deskripsi |
 |---|---|
 | `ALL` | TRUE jika semua nilai dari subquery memenuhi kondisi |
@@ -428,33 +441,60 @@ Operator SQL dikategorikan ke dalam jenis berikut:
 | `OR` | TRUE jika sal satu kondisi yang dipisahkan `OR bernilai TRUE |
 | `SOME` | TRUE jika ada nilai dari subquery yang memenuhi kondisi |
 
-## 5 Contoh lainnya
+## Example
 
-### 1. Operator Aritmatika 
+### Code Snippet 1: Operator Aritmatika 
 ```sql 
 SELECT 10 +5 AS hasil; -- hasilnya 15
 ```
 
-### 2. Operator Perbandingan 
+### Code Snippet 2: Operator Perbandingan 
 ```sql
 SELECT * FROMCustomers
 WHERE CustomerID > 2;
 ```
 
-### 3. Operator Gabungan 
+### Code Snippet 3: Operator Gabungan 
 ```sql
 DECLARE @angka int = 10
 SET @angka += 5;
 SELECT @angka AS hasil; -- hasinya 15
 ```
 
-### 4. Operator Bitwise 
+### Code Snippet 4: Operator Bitwise 
 ```sql
 SELECT 6 & 3 AS hasil; -- hasinya 2
 ```
 
-### Operator Logis 
+### Code Snippet 5:Operator Logis 
 ```sql
 SELECT * FROM Customers
 WHERE Country = 'Mexico' AND City = 'Mexico D.F';
 ```
+Security and Privacy
+- Jangan menggabungkan masukan pengguna langsung ke dalam kondisi `WHERE`. Masukan seperti `OR 1=1` dapat dimanfaatkan untuk SQL injection. Gunakan query berparameter.
+- Periksa kondisi `WHERE` sebelum menjalankan `UPDATE` atau `DELETE` agar dua data yang berubah tidak melebihi yang dimaksud.
+
+## Technical Summary
+Operator dijalankan menurut prioritas, misalnya perkalian sbelum penjumlahan, serta `NOT`, lalu `AND`, lalu `OR`. Gunakan tanda kurung untuk memperjelas urutan. Perbandingan dengan `NULL` menggunakan `IS NULL`, bukan `= NULL`.
+
+## Specifications
+| Aspek | Keterangan |
+|---|---|
+| Standar bahasa | ISO/IEC 9075 (SQL) |
+| Dialek contoh | Transact-SQL(SQL Server) |
+| Operator bitwise dan gabungan | Dukungannya anatar sistem basis data |
+
+## Compability 
+| Sistem | Perbandingan dan logika | Operator gabungan | Catatan |
+|---|---|---|---|
+| SQL Server | Ya | Ya | Mendukung semua operator di atas |
+| MySQL | Ya | Tidak | `^` berarti XOR |
+| MariaDB | Ya | Tidak | Mirip dengan MySQL |
+| PostgreSQL | Ya | Tidak | `^` berarti pangkat, XOR memakai `#` |
+| Oracle Database | Ya | Tidak | Modulus memakai `MOD()` |
+| SQLite | Sebagian | Tidak | Tidak mendukung `ALL`, `ANY`, `SOME` |
+
+## Reference
+Microsoft.(n.d.).*Operators(Transact-SQL)*.McrosoftLearn.RetrievedDecember27,26,from https://learn.microsoft/sql/t-sql/language-elements/operators-transact-sql
+W3School.(n.d.).*SQLoperators*.RetrievedDecember27,2026,from https://www.w3school/sql/sql_operators.asp
