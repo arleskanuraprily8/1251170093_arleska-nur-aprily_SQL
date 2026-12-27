@@ -560,3 +560,119 @@ massage..." />
 </body>
 </html>
 ```
+### Jalankan Aplikasi
+  1. Mulai dari server:
+```Node.js
+node app.js
+``` 
+  2. Buka Browser Anda dan navigasikan ke `http://localhost:3000`
+  3. Buka beberapa jendela browser untuk melihat pembaruan real-time
+### Cara kerjanya
+  1. Server menggunakan Express untuk melayani file statis dan menangani koneksi Socket.IO
+  2. Ketika klien terhubung, mereka dapat mengirim pesan yang disiarkan ke semua klien yang terhubung
+  3. Client-side JavaScript menangani dan menerima pesan secara real-time
+### Langkah Selanjutnya
+Setelah Anda memiliki versi dasar ini bekerja, Anda mungkin ingin menambahkan:
+  - Nama pengguna untuk setiap pesa
+  - Pengguna bergabung / tinggalkan notifikasi
+  - Ruang obrolan yang berbeda
+  - Ketekunan pesan
+  - Atentikasi pengguna
+**Catatan:** Ini adalah contoh dasar untuk tujuan demonstrasi. Dakam lingkungan produksi, anda ingin menambahkan penanganan kesalahan yang tepat, validasi masukan, dan langkah-langkah keamanan.
+
+## Menambahkan Usernames 
+Mari kita tingkatkan obrolan kami dengan menambahkan nama pengguna ke pesan. Pertama, memodifikasi server untuk menangani nama pengguna:
+```Node.js
+// Di app.js, ubah penangan koneksi
+io.on('connection', (socket) => {
+  console.log('Seorang pengguna terhubung');
+
+  // Menyimpan username pada socket
+  socket.username = 'Anonymous';
+  // Menangani pesan baru beserta username
+  socket.on('chat message', (msg) => {
+    io.emit('chat message') {
+      username: socket.username,
+      message: msg,
+      timestamp: net Date().toISOString()
+    });
+  });
+  // Menangani perubahan username
+  socket.on('set username', (username) => {
+    const oldUsername = socket.username;
+    socket.username = username || 'Anonymous';
+    io.emit('user joined', {
+      oldUsername: oldUsername,
+      newUsername: socket.username
+    });
+  });
+  
+  // Menangani pemutusan koneksi
+  socket.on('disconnect',() => {
+    console.log('seorang pengguna terputus');
+    io.emit('user left', { username: socket.username });
+  });
+}):
+```
+Sekarang perbarui klien untuk menangani nama pengguna:
+```Node.js
+<!-- Menambahkan input username di bagian atas obrolan -->
+<div id="username-container">
+    <input type="text" id="username-input" placeholder="Masukkan username Anda" />
+    <button id="set-usernae">Atur Username</button>
+</div>
+
+<script>
+    // Menangani pengaturan username
+    const usernameInput = document,getElementById('username-input');
+    const setUsernameBtn = document.getElementById('set-username');
+    let currentUsername = 'Anobymous';
+
+    setUsernameBtn.addEventListener('click', () => {
+        const newUsername = usernameInput.value.trim();
+        if (newUsername) {
+            socket.emit('set username, newUsernaem);
+            currentUsername = username;
+            usernameInput.value = '';
+        }
+    });
+
+    // Memperbarui tampilan pesan agar menampilkan username
+    socket.on('chat message', (data) => {
+        const item = document.createElement('li');
+        item.innerHTML = `<strong>${data.username}:</strong> ${data.message}`;
+        message.appendChild(item);
+        message.scrollTop = message.scrolHeight;
+    });
+
+    // Menangani notifikasi pengguna bergabung
+    socket.on('user joined', (data) => {
+        const item = document.createElement('li");
+        item.className = 'system-massage;
+        if (data.oldUsername === 'Anonymous') {
+            item.textContent =   ${data.newUsername} telah bergabung ke obrolan`;
+        } else {
+            item.textContent = `${data.oldUsename} kini dikenal sebagai ${data.newUsername}`;
+        }
+        messages.appenChild(item);
+        messages.scrollTop = messages.scrollHeight;
+    });
+
+    // Menangani notifikasi pengguna keluar
+    socket.on('user left', (data) => {
+        const item = document.createElement('li');
+        item.className = 'system-message';
+        item.textContent = `${data.usernaem} telah keluar daro obrolan`;
+        message.appenChild(item);
+        message.scrollTop = message.scrollHeight;
+    });
+</script>
+
+<styel>
+system-message {
+    color: #666;
+    font-style: italic;
+    font-size: 0.9em;
+}
+</style>
+```
