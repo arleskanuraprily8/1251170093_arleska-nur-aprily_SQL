@@ -1,8 +1,14 @@
-Arleska Nur Aprily (1251170093)
+---
+date: 2026-12-24 09:00:00 +0700
+title: Dart Factory Constructor
+group: Dart
+sort: 1
+terms: Progamming
+owner: Arleska Nur Aprily
+description: Pengertian, contoh, keamanan, dan penggunaan factory constructor pada Dart
+---
 
-# Dart Factory Construction
-
-## Dart Pabrik Konstruktor
+## General
 Sebuah konstruktor normal selalu menciptakan objek baru dari kelasnya sendiri.
 
 **Konstruktor pabrik** lebih fleksibel, dan ditandai dengan `factory` kata kunci.
@@ -16,7 +22,9 @@ Konstruktor pabrik dapat:
   - mengembalikan objek dari subclass
   - membuat objek dari data, seperti peta
 
-## Pabrik sederhana
+## Attribute
+
+### Pabrik sederhana
 Konstruktor pabrik ini membersihkan nama sebelum memanggil konstruktor normal:
 **Contoh**
 ```dart
@@ -39,13 +47,6 @@ void main () {
   print(Person('').name);
 }
 ```
-Hasil
-
-Liam
-
-Unknown
-
-### Contoh yang Dijelaskan
 
   - `Person._()` adalah seorang kontruktor benama `_`.
   - Nama yang dimulai dengan underscore `_` adalah pribadi, yang berarti hanya dapat digunakan dalam file yang sama.
@@ -56,7 +57,7 @@ Unknown
 
 Ia dapat menggunakan `this.x` singkatan atau daftar intializer juga.
 
-## Kembalikan Objek Cached
+### Kembalikan Objek Cached
 
 Konstruktor pabrik dapat mengembalikan objek yang dibuat sebelumnya.
 
@@ -89,15 +90,6 @@ void main ()
   print(identical(a, c)):
 }
 ```
-Hasil:
-
-Creating red
-
-Creating blue
-
-true
-
-false
 
 kata kunci `static` berarti bahwa hanya ada satu `_cache`, dibagi oleh seluruh kelas, dan tidak satu untuk setiap objek.
 
@@ -105,7 +97,8 @@ Anda akan mempelajari lebih lanjut tentang hal itu di bab statis.
 
 Metode tersebut `putIfAbsent`() mengembalikan warna yang sudah ada di Peta, atau membuat yang baru dan menambahkannya.
 
-## Kembali Subtipe
+### Mengembalikan Subtipe
+
 Sebuah konstruktor pabrik dapat mengembalikan obejek subclass.
 
 Subkelas adalah kelas yang didasarkan pada kelas lain, dan diciptakan dengan `extends` kata kunci.
@@ -143,19 +136,12 @@ void main() {
   print(Animal.fromSound(;moo').describe());
 }
 ```
-Hasil:
-
-A dog
-
-A cat
-
-An animal
 
 Kode yang memanggil `Animal.fromSound()` tidak perlu tahu tentang `Dog` atau `Cat`.
 
 Seperti yang Anada lihat, konstruktor pabrik juga bisa menjadi konstruktor bernama.
 
-## Membuat Objek dari Peta
+### Membuat Objek dari Peta
 Penggunaan yang paling umum dari konstruktor pabrik adalah untuk membuat objek dari peta.
 Dta dari internet sering datang sebagai `JSON`, format teks yang Dart berubah menjadi Map dengan kunci string.
 
@@ -184,9 +170,6 @@ void main () {
   print(user);
 }
 ```
-Hasil:
-
-User(Emma, 28)
 
 Jenisnya `dynamic` berarti bahwa nilai-nilai dalam peta bisa jadi jenis apapun.
 
@@ -220,11 +203,141 @@ void main () {
   print(users);
 }
 ```
-Hasil:
 
-[User(Liam, 31), User(Olivia, 24)]
+## Example
 
-## 5Contoh lainnya
+### Code Snippet 1: Nama kosong diberi nilai bawaan
+```dart
+class Mahasiswa {
+  final String nama;
+
+  Mahasiswa._(this.nam);
+
+  factory Mahasiswa(String nama) {
+    if (nama.isEmpty) {
+      return Mahasiswa._('Tanpa Nama');
+    }
+    return Mahasiswa._(nama);
+  }
+}
+
+void main () {
+  print(Mahasiswa('Sari').nama); //Sari
+  prin(Mahasiswa('').nama);      // Tanpa Nama
+}
+```
+
+### Code Snippet 2: Nilai tak boleh negatif
+```dart
+class Nilai {
+  final int angka;
+
+  Nilai._(this.angka);
+
+  factory Nilai(int angka) {
+    if (angka < 0) {
+      return Nilai._(0);
+    }
+    return Nilai._(angka);
+  }
+}
+
+void main(0 {
+  print(Nilai(80).angka); // 80
+  print(Nilai(-5).angka); // 0
+}
+```
+
+### Code Snippet 3: Menggunakan objek yang sama
+```dart
+class Buku {
+  final String judul;
+
+  static final Map<String, Buku> _daftar = {};
+
+  Buku._(this.judul);
+
+  factory Buku(String judul) {
+    return _daftar.puIfAbsent(judl,() => Buku._(judul));
+  }
+}
+
+voi mai() {
+  var a = Buku('Dart Dasar');
+  var b = Buku('Dart Dasar');
+
+  print(identical(a, b)); //true
+}
+```
+
+### Code Snippet 4: Memilih subclass
+```dart
+class Kendaraan {
+  Kendaraan();
+
+  factory Kendaraan.dariRoda(int roda) {
+    if (roda == 2) {
+      return Motor();
+    }
+    return Mobil();
+  }
+
+  String Mobil() => 'Kendaraan';
+}
+
+Class Motor extends Kendaraan {
+  @override
+  String info() => 'Motor';
+}
+```
+
+### Code Snippet 5: Membuat objek dari Map
+```dart
+class Produk {
+  final String nama;
+  final int harga;
+
+  Produk(this.nama, this.harga);
+
+  factory Produk.fromMap(Map<String, dynamic> dat) {
+    return Produk(data['nam'] as String, data [;harga'] as int);
+  }
+}
+
+void main() {
+  var produk = Produk.fromMap({'nama: 'Pensil', 'harga': 3000});
+  print(${produk.nama}: ${produk.harga}'); // Pensil; 3000
+}
+```
+
+## Security and Privacy
+- Periksa data dari luar misalnya JSON) sebelum dipakai.`as` akan menimbulkan error jika tipenya tidak sesuai
+- Jakngan mencetak data pribadi lewat `tiString()` atau menyimpannya di cache lebih lama dari yang diperlukan
+
+## Technical Summary
+Factory tidak wajib membuat objek baru, ia dapat mengembalikan objek lama atau objek subclass. Krena belum ada objek saat dijalankan, factory tidak dapat mengakses `this`. Cache yang tidak pernah dikosongkan akan terus bertambah besar.
+
+## Specification
+| Aspek | Keterangan |
+|---|---|
+| Bahasa | Dart |
+| Kata kunci | `factory` |
+| Nilai kembalian | OBjek dari kelas tersebut atau subtipenya |
+| Bentuk | `factory NamaKelas(...)` atau `factory NamaKelas.nama(...)` |
+
+## Compability 
+| Teknologi | Dukungan | Keterangan |
+|---|---|---|
+| Dart (aplikasi native dan web | Ya | Fitur bawaan bahasa |
+| Flutter | Ya | Sering dipakai untuk `fromJson` |
+| Java | Konsep serupa | Statistic factory method |
+| Kotlin | Konsep serupa | Fungsi di `companion object |
+| C# | Konsep serupa | static factory method |
+
+## Reference
+
+Dart. (n.d.).*Constructors*.Retrived December 27,26,from https://dart.dev/language/constructors
+W3Schools. (n.d.).*Dartfactoryconstructors*.Retrived December 27, 2026,from https://www.w3schools.com/dart/dart_factory_constructorts.php
 
 # Dart Getter and Setters
 
