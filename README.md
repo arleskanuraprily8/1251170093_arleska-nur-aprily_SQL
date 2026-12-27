@@ -210,7 +210,7 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 ## Reference
 Microsoft. (n.d.). *CREATE PROCEDURE (Transact-SQL*. Microsoft Learn. Retrieved December 27,2026, drom https://learn,microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
 
-W3School. (n,d,). *SQL stored procedures*. Retrieved December 27,2026, from https:// www.w3school.com/sql/sql_stored_procedures.asp
+W3Schools. (n,d,). *SQL stored procedures*. Retrieved December 27,2026, from https:// www.w3schools.com/sql/sql_stored_procedures.asp
 
 ---
 date: 2026-12-24 09:00:00 +0700
@@ -362,7 +362,7 @@ Mesin basis data melewati isi komntar saat menjalankan perintah, sehingga koment
 ## Reference
 
 Oracle.(n.d.).*Comments*.MySQL8.0 Reference Manual.Retrieved December 27,2026,from https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/comments.html
-W3School.(n.d.).*SQLcomments*>Retrieved December 27,2026,from https://www.w3school.com/sql/sql_comments.asp
+W3Schools.(n.d.).*SQLcomments*>Retrieved December 27,2026,from https://www.w3schools.com/sql/sql_comments.asp
 
 ---
 date: 2026-12-24 09:00:00 +0700
@@ -497,4 +497,4 @@ Operator dijalankan menurut prioritas, misalnya perkalian sbelum penjumlahan, se
 
 ## Reference
 Microsoft.(n.d.).*Operators(Transact-SQL)*.McrosoftLearn.RetrievedDecember27,26,from https://learn.microsoft/sql/t-sql/language-elements/operators-transact-sql
-W3School.(n.d.).*SQLoperators*.RetrievedDecember27,2026,from https://www.w3school/sql/sql_operators.asp
+W3Schools.(n.d.).*SQLoperators*.RetrievedDecember27,2026,from https://www.w3schools/sql/sql_operators.asp
