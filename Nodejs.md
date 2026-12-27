@@ -492,7 +492,7 @@ GraphQL.(n.d.).*express-graphql*[Computer software].npm,Retrived December 27,202
 
 W3Schools. (n.d.).*Node.jsGraphQL.Retrived December 27,2026,from https:??www.w3schools.com/nodejd/nodejs_graphql.asp
 
-
+---
 ---
 date: 2026-12-24 09:00:00 +0700
 title: Node.js GraphQL
@@ -500,12 +500,10 @@ group: Node.js
 sort: 1
 terms: Progamming
 owner: Arleska Nur Aprily
-description: Pengertian, GraphQL, cara membuat server dengan Node.js, dan contoh sederhana
+description: Pengertian Socket.IO, aplikasi obrolan real time, dan contoh sederhana.
 ---
 
-# Node.js Socket.IO
-
-## Apa itu Socket.IO 
+## General
 Socket.IO adalh perpustakaan JavaScript yang kuat yang memungkinkan komunikasi real-time, dua arah, dan berbasis acara antara klien web dan server. Ini dirancang untuk bekerja pada setiap platform, browser, atau perangkat, yang berfokus sama pada keandalan dan kecepatan.
 
 ### Fitur Utama 
@@ -516,22 +514,14 @@ Socket.IO adalh perpustakaan JavaScript yang kuat yang memungkinkan komunikasi r
   - **Multiplexing** - Tangani beberapa soket dengan namespaces
   - **Opesi Fallback** - Secara otomatis jatuh kembali ke HTTP lama-polling jika WebSockets tidak tersedia
 
-### Gunakan Kasus
-  - Aplikasi obrolan real-time
-  - Pemberitahuan langsung
-  - Alat kolaboratif
-  - Pemain online
-  - Analisis langsung
-  - Kolaborasi dokumen
-  - Dasbor waktu nyata
-  - Aplikasi IoT
+**Contoh penggunaan:** Aplikasi obrolan real-time, Pemberitahuan langsung, Alat kolaboratif, Pemain online, Analisis langsung, Kolaborasi dokumen, Dasbor waktu nyata, Aplikasi IoT
 
 Socket.IO terdiri dari dua bagian:
 
   - Sebuah perpustakaan sisi klien berjalan di browser
   - Perpustakaan sisi server untuk Node.js
 
-## Menginstal Socket.IO
+## Atribut
 ### Instal Server-Side
 
 Instal Sicket.IO dalam proyek Node.js Anda menggunakan npm atau benang:
@@ -565,13 +555,6 @@ yarn add socket.io-client
 ```Node.js
 import { io } from 'socket.io-client';
 ```
-### Kompatibilitas Versi
-| Versi Socket.IO | Node.js Versi | Dukungan Browser |
-|---|---|---|
-| v4x | v12.22.0+ | Chrome 49+, Firefox 53+, Safari 10+ |
-| v3x | v10.0.0+ | Chrome 49+, Firefox 53+, Safari 10+ |
-| v2x | v6.0.0+ | Chrome 5+, Firefox 6+, Safari 5.1+ |
-**Catatan:** Untuk produksi, disarankan untuk menggunakan versi yang sama pada klien dan server.
 
 ## Aplikasi Obrolan Sederhana dengan Socket.IO
 Mari kita membangun aplikasi obrolan real-time sederhana menggunakan Node.js dan Socket.IO.
@@ -1266,7 +1249,70 @@ io.on('connection', (socket) => {
   console.log(`Pengguna terautentikasi terhubung: ${socket.user.username}`);
 }); 
 ```
-## Socket.IO vs WebSockets Asli
+
+## Example
+
+**Persiapan**
+```Node.js
+const { Server } = require('socket.io');
+const { io } = require('socket.io-client')
+
+const server = new Server(3000);
+cosnt klien = io('http://localhost:3000';
+```
+### Code Snippet 1: Mendeteksi koneksi
+```Node.jd
+server.on('connection', () => console.log('Terhubung'));
+```
+### Code Snippet 2: Server pengirim sapaan
+```Node.js
+server.on('connection, (s) => s.emit('sapa', 'Halo klien'));
+klien.on('sapa', (pesan) => console.log(pesan));
+```
+### Code Snippet 3: Klien mengirim pesan
+```Node.js
+server.on('connection', (s) => s.on('pesan',(isi) => console.log(isi)));
+klien.emit('pesan', 'Halo server');
+```
+### Code Snippet 4: Menyiarkan pesan ke semua klien
+```Node.js
+server.on('connection', () => server.emit('info', 'Halo semua'));
+klien.on('info', (pesan) => console.log(pesan));
+```
+### Code Snippet 5: Mengirim ke satu ruang
+```Node.js
+server.on('connection',(s) => {
+  s.join('kelas-c');
+  server.to('kelas-c').emit('info', 'Halo kelas C');
+});
+klien.on('info', (pesan) => console.log(pesan));
+```
+
+## Security and Privasi 
+- Tampilkan pesan pengguna dengan `textContent`, bukan `innerHTML` , untuk mencegah cross site scripting (XSS)
+- Validasi semua data dari klien dan terapkan sutentikasi
+- Simpan kunci rahasia di environment variable, bukan di kode
+- Gunakan HTTPS di server produksi
+
+## Technical Summary
+Klien dan server membuka satu koneksi, lalu saling bertukas event dengan `emit`
+dan `on`.`io.emi` mengirim ke semua klien, `socket.emit` ke satu klien, `socket.broadcast.emit` ke semua kecuali pengirim, dan `io.to(room).emit` ke anggota ruang.
+
+## Specification
+| Aspek | Keterangan |
+| Bahasa | JavaScript |
+| Transport | WebSocket, HTTP long-polling |
+| Versi yang diuji | Socket.IO 4.8 |
+
+## Compatibility
+| Versi Socket.IO | Node.js Versi | Dukungan Browser |
+|---|---|---|
+| v4x | v12.22.0+ | Chrome 49+, Firefox 53+, Safari 10+ |
+| v3x | v10.0.0+ | Chrome 49+, Firefox 53+, Safari 10+ |
+| v2x | v6.0.0+ | Chrome 5+, Firefox 6+, Safari 5.1+ |
+**Catatan:** Untuk produksi, disarankan untuk menggunakan versi yang sama pada klien dan server.
+
+**Socket.IO vs WebSockets Asli**
 | Fitur | Socket.IO | WebSocket Bawaan |
 |---|---|---|
 | Mekanisme Fallback | Ya(HTTP long-polling, dll.) | Tidak |
@@ -1277,3 +1323,8 @@ io.on('connection', (socket) => {
 | Ukuran paket | Lebih besar (adorloklub overhead | Lebih kecil |
 | Data Biner | Didukung | Didukung |
 Socket.IO lebih disukai ketika anda membutuhkan keandalan, kompabilitas, dan fitur tingkat yang lebih tinggi, sementara WebSockets asli lebih ringan dan memiliki lebih sedikit overhead.
+
+## Reference 
+Socket.IO.(n.d.).*Troubleshooting connection issues*. Retrived December 27,2026,from https://socket.io/docs/v4/troubleshooting-connection-issues
+
+W3Schools.(n.d.).*Node.js Socket.IO*.Retrived December 27,2026,from https:??www.w3schools.com/nodejs/_socketio.asp
