@@ -1,8 +1,14 @@
-Arleska Nur Aprily (1251170093)
+---
+date: 2026-12-24 09:00:00 +0700
+title: Node.js GraphQL
+group: Node.js
+sort: 1
+terms: Progamming
+owner: Arleska Nur Aprily
+description: Pengertian, GraphQL, cara membuat server dengan Node.js, dan contoh sederhana
+---
 
-# Node.js GraphQL
-
-## Apa itu GraphQL?
+## General
 Grafik adalah bahasa query untuk API dan runtime untuk menjalankan kueri tersebut terhadap data anda. Teknologi ini dikembangkan oleh Facebook pada tahun 2012 dirilis secara publik pada tahun 2015.
 
 ### Fitur Utama
@@ -14,11 +20,7 @@ Grafik adalah bahasa query untuk API dan runtime untuk menjalankan kueri tersebu
 
 **Catatan:** Tidak seperti REST, Graph memungkinkan klien menentukan dengan tepat data apa yang mereka butuhkan, mengurangi pengambilan data yang berlebihan dan kurang mengambil data.
 
-## Memulai dengan Grafik di Node.js
-### Prasyarat
-  - Node.js (v14 atau kemudian direkomendasikan)
-  - Pengetahuan dara JavaScript dan Node.js
-  - npm atau manajer paket benang
+## Attribute
 
 ### Langkah 1: Menyiapkan Proyek Baru
 Buat kategori baru dan inisialkan proyek Node.js:
@@ -349,6 +351,156 @@ Grafik menggunakan sistem jenis untuk menentukan bentuk data anda. Berikut adala
 | Boolean | `true` atau `false` | `true`, `false` |
 |  ID | Pengenal unik, diserialisasi sebagai String | `"5f8a8d8e8f8c8d8a8e8f8c"` |
 
+## Example 
+
+### Code Snippet 1: Menampilakn teks sapaan 
+```Node.js
+const { graphql, buildSchema } = reuire('graphql');
+
+const schema = buildSchema(`
+  type Query {
+    halo: String
+  }
+`);
+
+const root = {
+  halo: () => 'Halo, GraphQL!'
+};
+
+const query = `{ halo }`;
+
+graphql(schema, query, root).then((hasil) => {
+  console.log(JSON.stringfy(hasil));
+});
+```
+
+### Code Snippet 2: Menampilkan data satu buku
+```Node.js
+const { graphql, buildSchema } = require('graphql');
+
+const schema = buildSchema(`
+  tyep Buku {
+    judul: String
+    tahun: Int
+  }
+  type Query {
+    buku: Buku
+  }
+`);
+
+const root = {
+  Buku: () => ({ judul: 'Laskar Pelangi', tahun: 2005 })
+};
+
+const query = `{ buku { judul } }`;
+
+graphql(schema, query, root).then((hasil) => {
+  console.log(JSON.stringify(hasil));
+});
+```
+
+### Code Snippet 3: Menampilakn daftar
+```Node.js
+const { graphql, buildSchema } = reuire('graphql');
+
+const schema = buildSchema(`
+  type Query {
+    buah: [String]
+  }
+`);
+
+const root = {
+  buah:() => ['Apel', 'Jeruk', 'Mangga']
+};
+
+const query = `{ buah }`;
+
+graphql(schema, query, root).then((hasil) => {
+  console.log(JSON.stringify(hasil));
+});
+```
+### Code Snippet 4: Mengirim argumen
+```Node.js
+const { graphql, buildSchema } = require('graphql');
+
+const schema = buildSchema(`
+  type Query {
+    sapa(nama: String!): String
+  }
+`);
+
+const root = {
+  sapa: ({ nama}) => `Halo, ${nam}!`;
+};
+
+const query = `{ sapa(nama: "Sari" }`;
+
+graphql(schema, query, root).then((hasil) ==> {
+  console.log(JSON.stringify(hasil));
+});
+```
+
+### Code Snippet 5: Menambah data dengan muation
+```Node.jd
+const { graphql, buildSchema } = require('graphql');
+
+const schema = buildSchema(`
+  type Query {
+    daftar: [String]
+  }
+`);
+
+const root = {
+  daftar: () => ['Sari]'
+  tambah: ({ nama }) => ['Sari', nama]
+};
+
+const query = `muation { tambah(nama: "Budi" }`;
+
+graphql(schema, query, root).then((hasil) ==> {
+  console.log(JSON.stringify(hasil));
+});
+```
+
+## Security and Privasi
+- Terapkan autentifikasi dan otorisasi, terutama untuk mutation. Contoh server di atas belum memilikinya.
+- Matikan GraphQL di server produksi
+- Batasi kedalaman dan kompleksitas query agar server tidak kelebihan beban
+- Jangan masukkan data sensisitif ke skema jika tidak perlu
+
+## Technical Summary
+Klie mengirim query ke satu endpint. Server memeriksanya terhadap skema, menjalankan resolver untuk setiap field yang diminta, lalu mengembalikan hasil dalam JSON.
+
+## Specification
+| Aspek | Keterangan |
+|---|---|
+| Spesifikasi | GraphQL Specification |
+| Runtime | Node.js | 
+| Paket | `express`, `express-graphql`, `graphql` 15 |
+| Format respons | JSON |
+
+## Compability
+| Teknologi | Dukungan | Keteranagan |
+|---|---|---|
+| MongoDB, PostgretSQL | Ya | Diakses melalui resolver |
+| REST API | Ya | Resolver dapat memanggil REST API |
+| Apollo Server | Ya | Server alternatif dengan fitur lebih lengkap |
+| React, aplikasi seluler | Ya | Sebagai klien melalui HTTP |
+
+## Reference
+GraphQL.(n.d.).*express-graphql*[Computer software].npm,Retrived December 27,2026,from https://npmjs.com/package/ecpress-graphql
+
+W3Schools. (n.d.).*Node.jsGraphQL.Retrived December 27,2026,from https:??www.w3schools.com/nodejd/nodejs_graphql.asp
+
+
+---
+date: 2026-12-24 09:00:00 +0700
+title: Node.js GraphQL
+group: Node.js
+sort: 1
+terms: Progamming
+owner: Arleska Nur Aprily
+description: Pengertian, GraphQL, cara membuat server dengan Node.js, dan contoh sederhana
 ---
 
 # Node.js Socket.IO
