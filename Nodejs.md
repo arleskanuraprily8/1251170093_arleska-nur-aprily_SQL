@@ -495,7 +495,7 @@ W3Schools. (n.d.).*Node.jsGraphQL.Retrived December 27,2026,from https:??www.w3s
 ---
 ---
 date: 2026-12-24 09:00:00 +0700
-title: Node.js GraphQL
+title: Node.js Socket.IO
 group: Node.js
 sort: 1
 terms: Progamming
@@ -525,7 +525,7 @@ Socket.IO terdiri dari dua bagian:
 ### Instal Server-Side
 
 Instal Sicket.IO dalam proyek Node.js Anda menggunakan npm atau benang:
-```Node.js
+```Nnode.js
 # Gunakan npm
 npm install socket.io
 
@@ -715,7 +715,7 @@ Setelah Anda memiliki versi dasar ini bekerja, Anda mungkin ingin menambahkan:
   - Atentikasi pengguna
 **Catatan:** Ini adalah contoh dasar untuk tujuan demonstrasi. Dakam lingkungan produksi, anda ingin menambahkan penanganan kesalahan yang tepat, validasi masukan, dan langkah-langkah keamanan.
 
-## Menambahkan Usernames 
+### Menambahkan Usernames 
 Mari kita tingkatkan obrolan kami dengan menambahkan nama pengguna ke pesan. Pertama, memodifikasi server untuk menangani nama pengguna:
 ```Node.js
 // Di app.js, ubah penangan koneksi
@@ -811,7 +811,7 @@ system-message {
 }
 </style>
 ```
-## Menambah Ruang Obrolan 
+### Menambah Ruang Obrolan 
 Mari kita tambahkan kemampuan untuk membuat dan bergabung dengan ruang obrolan yang berbeda. Pertama perbarui server:
 ```Node.js
 // Di app.js, tambahkan penanganan room
@@ -1001,7 +1001,7 @@ Perbarui klien untuk menangani kamar:
 }
 </style>
 ```
-## Menambahkan Indikator Daftar Pengguna dan Mengetik
+### Menambahkan Indikator Daftar Pengguna dan Mengetik
 Mari kita tingkatkan obrolan kami dengan daftar pengguna dan indikator pengetikan. Pertama, perbarui server untuk melacak pengguna dan status mengetik:
 ```Node.js
 // Di app.js, lacak pengguna dan status mengetik
@@ -1205,24 +1205,24 @@ Memperbarui klien untuk menampilkan daftar pengguna dan menangani indikator peng
 </style>
 ```
 
-## Ikhtisar API Sisi Klien
+### Ikhtisar API Sisi Klien
 Socket API sisi klien menyediakan metode untuk
   - `io()`-Menghubungkan ke server
   - `socket.emit()`-Mengirimkan acara ke server
   - `socket.on()`-Mendengarkan acara dari server
   - `socket.disconnect()-Disconnects dari server
 
-## Acara Socket.IO
+### Acara Socket.IO
 Socket.IO menggunakan arsitektur berbasis acara untuk berkomunikasi. Berikut adalah beberapa peristiwa penting:
 
-### Acara Built-in
+#### Acara Built-in
   - `connect`-Dipicu saat koneksi berhasi terjalin
   - `disconnect`-Dipicu saat koneksi terputus
   - `error`-Dipicu saa terjadi error
   - `reconnect`-Dipicu saat penyambungan ulang berhasil
   - `reconnect-attempt`-Dipicu saat mencoba menyambung ulang
 
-## Socket.IO Middleware
+### Socket.IO Middleware
 Socket.IO memungkinkan anda untuk menentukan fungsi middleware untuk otentikasi dan tujuan lainnya:
 ```Node.js
 const io = new Server(server);
