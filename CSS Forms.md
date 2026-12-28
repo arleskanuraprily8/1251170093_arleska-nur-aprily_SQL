@@ -1,11 +1,11 @@
 ---
 date: 2026-12-24 09:00:00 +0700
-title: CSS Form
+title: CSS Forms
 group: CSS
 sort: 1
 terms: Progamming
 owner: Arleska Nur Aprily
-description: Cara menghias HTML dengan CSS beserta contoh.
+description: Cara menghias form HTML dengan CSS beserta contoh.
 ---
 
 ## General 
@@ -91,7 +91,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 <input type="submit" value="Kirim">
 ```
 
-## Sucurity and Privasi
+## Security and Privasi
 - Tampilan CSS tidak memvalidasi data. Periksa input di server.
 - Gunakan `type="password"` untuk kata sandi dan kirim form lewat HTTPS.
 
