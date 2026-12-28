@@ -175,10 +175,10 @@ Buka Browser dan navigasikan ke `http://localhost:4000/graphql` untuk mengakses 
 }
 ```
 
-## Penanganan Mutasi
+### Penanganan Mutasi
 Mutasi digunakan untuk memodifikasi data di server. Mari kita tambahkan kemampuan untuk menambahkan, memperbarui, dan menghapus buku.
 
-### 1. Perbarui Skema
+#### 1. Perbarui Skema
 Tambahkan tipe Mutasi ke skema anda:
 ```Node.js
 cons schema = buildSchema(`
@@ -203,7 +203,7 @@ cons schema = buildSchema(`
 `);
 ```
 
-### 2. Menerapkan Pemecahan Mutasi
+#### 2. Menerapkan Pemecahan Mutasi
 Perbarui objek penyerang akar anda untuk menyertakan resolver mutasi:
 ```Node.js
 const root = {
@@ -241,7 +241,7 @@ const root = {
 };
 ```
 
-### 3. Menguji Mutasi
+#### 3. Menguji Mutasi
 Menambah Buku Baru
 ```Node.js
 mutation {
@@ -275,9 +275,9 @@ mutation {
   deleteBook(id: "2")
 }
 ```
-## Praktik Terbaik
+### Praktik Terbaik
 
-### 1. Penanganan Kesalahan
+#### 1. Penanganan Kesalahan
 Selalu menangani kesalahan dengan benar di resolver anda:
 ```Node.js
 const root = {
@@ -291,7 +291,7 @@ const root = {
   // ... resolvers lainnya
 }
 ```
-#### 2. Validasi Data
+##### 2. Validasi Data
 Validasi data input sebelum diproses:
 ```Node.js
 const { GraphQLError } = reuire('graphql');
@@ -308,7 +308,7 @@ Date().gerFullYear() + 1)) {
   }
 };
 ```
-### 3. N + 1 Masalah
+#### 3. N + 1 Masalah
 Gunakan DataLoader untuk batch dan cache query database:
 ```Node.js
 npm install dataloader
@@ -328,7 +328,7 @@ const root = {
 };
 ```
 
-## Langkah Selanjutnya
+### Langkah Selanjutnya
   - Terhubung ke database nyata (MongoDB, PostgreSQL, dll.)
   - Menerapkan otentikasi dan otorisasi
   - Tambahkan langganan untuk pembaruan real-time
@@ -337,10 +337,10 @@ const root = {
 
 **Tip:** Selalu gunakan variabel dalam operasi GraphQL anda untuk reusabilitas dan keamanan yang lebih baik.
 
-## Skema dan Jenis Grafik
+### Skema dan Jenis Grafik
 Skema GraphQL menetukan struktur API anda dan jenis data yang dapat diminita.
 
-### Sistem Jenis
+#### Sistem Jenis
 
 Grafik menggunakan sistem jenis untuk menentukan bentuk data anda. Berikut adalah jenis saklar dasar:
 | Jenis | Deskripsi | Contoh |
