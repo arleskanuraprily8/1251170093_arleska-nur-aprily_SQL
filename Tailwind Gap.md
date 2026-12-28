@@ -1,11 +1,11 @@
 ---
 date: 2026-12-24 09:00:00 +0700
-title: MariaDB Vectors
-group: MariaDB
+title: Tailwind Gap
+group: Tailwind
 sort: 1
 terms: Programming
 owner: Arleska Nur Aprily
-description: Pengertian, sintaks, contoh, keamanan, dan kompabilitas stored procedure pada SQL
+description: Utility Tailwind CSS v2 untuk mengatur jarak antar item pada grid dan flexbox.
 ---
 
 ## General
