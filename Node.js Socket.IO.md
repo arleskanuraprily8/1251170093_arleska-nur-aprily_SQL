@@ -61,12 +61,12 @@ yarn add socket.io-client
 import { io } from 'socket.io-client';
 ```
 
-## Aplikasi Obrolan Sederhana dengan Socket.IO
+### Aplikasi Obrolan Sederhana dengan Socket.IO
 Mari kita membangun aplikasi obrolan real-time sederhana menggunakan Node.js dan Socket.IO.
 
 Contoh ini tidak memerlukan login dan menunjukkan fungsi dasar.
 
-### Buat Server (app.js)
+#### Buat Server (app.js)
 Buat file yang diberi nama `app.js` dengan konten berikt:
 ```Node.js
 const express = require('express');
@@ -108,7 +108,7 @@ server.listen(PORT, () => {
   console.log(`Server berjalan di port ${PORT}`);
 });
 ```
-### Membuat Klien (public/index.html)
+#### Membuat Klien (public/index.html)
 Buat a `public` Direktori dan menambahkan `index.html` file dengan konten ini:
 ```Node.js
 <!DOCTYPE html>
@@ -200,18 +200,18 @@ massage..." />
 </body>
 </html>
 ```
-### Jalankan Aplikasi
+#### Jalankan Aplikasi
   1. Mulai dari server:
 ```Node.js
 node app.js
 ``` 
   2. Buka Browser Anda dan navigasikan ke `http://localhost:3000`
   3. Buka beberapa jendela browser untuk melihat pembaruan real-time
-### Cara kerjanya
+#### Cara kerjanya
   1. Server menggunakan Express untuk melayani file statis dan menangani koneksi Socket.IO
   2. Ketika klien terhubung, mereka dapat mengirim pesan yang disiarkan ke semua klien yang terhubung
   3. Client-side JavaScript menangani dan menerima pesan secara real-time
-### Langkah Selanjutnya
+#### Langkah Selanjutnya
 Setelah Anda memiliki versi dasar ini bekerja, Anda mungkin ingin menambahkan:
   - Nama pengguna untuk setiap pesa
   - Pengguna bergabung / tinggalkan notifikasi
@@ -220,7 +220,7 @@ Setelah Anda memiliki versi dasar ini bekerja, Anda mungkin ingin menambahkan:
   - Atentikasi pengguna
 **Catatan:** Ini adalah contoh dasar untuk tujuan demonstrasi. Dakam lingkungan produksi, anda ingin menambahkan penanganan kesalahan yang tepat, validasi masukan, dan langkah-langkah keamanan.
 
-### Menambahkan Usernames 
+#### Menambahkan Usernames 
 Mari kita tingkatkan obrolan kami dengan menambahkan nama pengguna ke pesan. Pertama, memodifikasi server untuk menangani nama pengguna:
 ```Node.js
 // Di app.js, ubah penangan koneksi
@@ -506,7 +506,7 @@ Perbarui klien untuk menangani kamar:
 }
 </style>
 ```
-### Menambahkan Indikator Daftar Pengguna dan Mengetik
+#### Menambahkan Indikator Daftar Pengguna dan Mengetik
 Mari kita tingkatkan obrolan kami dengan daftar pengguna dan indikator pengetikan. Pertama, perbarui server untuk melacak pengguna dan status mengetik:
 ```Node.js
 // Di app.js, lacak pengguna dan status mengetik
