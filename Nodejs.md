@@ -131,7 +131,7 @@ app.listen(PORT, () =>{
   console.log(`Server berjalan di http:localhost:${PORT}/graphql`);
 });
 ```
-### Langkah 4: Jlankan dan Uji Server GraphQL Anda 
+### Langkah 4: Jalankan dan Uji Server GraphQL Anda 
 
 #### 4.1 Mulai Server
 Jalankan sever anda dengan Node.js:
