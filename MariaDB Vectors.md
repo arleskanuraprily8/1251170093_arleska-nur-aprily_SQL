@@ -5,7 +5,7 @@ group: MariaDB
 sort: 1
 terms: Programming
 owner: Arleska Nur Aprily
-description: Pengertian, sintaks, contoh, keamanan, dan kompabilitas stored procedure pada SQL
+description: Pengertian vector di MariaDB, cara menyimpan dan mencarinya, serta contohnya.
 ---
 
 ## General 
