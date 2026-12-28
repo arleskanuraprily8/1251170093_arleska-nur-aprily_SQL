@@ -30,7 +30,7 @@ Fitur ini diperkenalkan pada MariaDB Community Server 11.7 dan tersedia pada ver
 Indeks vector memakai algoritma HNSW yang dimodifikasi, yaitu pencarian tetangga terdekat secara perkiraan.
 
 **Membuat Tabel**
-```MariaDB
+```sql
 CREATE TABLE embeddings (
   doc_id BIGINT UNSIGNED PRIMARY KEY,
   embedding VECTOR(1536) NOT NULL,
@@ -44,7 +44,7 @@ Gunakan `ORDER BY VEC_DISTANCE...(kolom, vector)` secara menaik bersama `LIMIT`.
 ## Example
 
 **Persiapan**
-```MariaDB
+```sql
 CREATE TABLE buah (
   id INT PRIMARY KEY,
   nama VARCHAR(20),
@@ -54,31 +54,31 @@ CREATE TABLE buah (
 ```
 
 ### Code Snippet 1: Menambah satu data
-```MariaDB
+```sql
 INSERT INTO buah VALUES (1, 'Apel', VEC_FromText('[1,2,3]'));
 ```
 
 ### Code Snippet 2: Menambah beberapa data
-```MariaDB
+```sql
 INSERT INTO buah VALUES
   (2, 'Jeruk', VEC_FromText('[2,3,4]')),
   (3, 'Pisang', VEC_FromText('[8,8,8]'));
 ```
 
 ### Code Snippet 3: Melihat vector
-```MariaDB
+```sql
 SELECT nama, VEC_ToText(v) FROM buah;
 ```
 
 ### Code Snippet 4: Mencari yang paling mirip
-```MariaDB
+```sql
 SELECT nama FROM buah
 ORDER BY VEC_DISTANCE_EUCLIDEAN(v, VEC_FromText('[1,2,3]'))
 LIMIT 2;
 ```
 
 ### Code Snippet 5: Menghitung jarak consine
-```MariaDB
+```sql
 SELECT VEC_DISTANCE_COSINE(
   VEC_FromText('[1,2,3]'),
   VEC_FromText('[3,5,7]')
