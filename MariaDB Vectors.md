@@ -17,6 +17,7 @@ Fitur ini diperkenalkan pada MariaDB Community Server 11.7 dan tersedia pada ver
 
 ## Attribute
 | Bagian | Keterangan |
+|---|---|
 | `VECTOR(n) | Tipe data untuk vektor berisi `n` angka |
 | `VECTOR INDEX` | Indeks untuk mempercepat pencarian kemiripan |
 | `DISTANCE` | Jenis jarak: `eunclidean` (bawaan) atau `cosine` |
