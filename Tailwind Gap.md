@@ -36,7 +36,7 @@ Tambahkan awalan ukuran layar, misalnya `md:gap-6`, agar jarak berubah mulai dar
 
 **Kustomisasi**
 Skala `gap` dapat ditambahkan di `tailwind.config.js`.
-```Tailwind
+```javascript
 module.exports = {
   theme: {
     extend: {
@@ -50,12 +50,12 @@ Secara bawaan hanya varian responsif yang dibuat. Varian lain, seperti `hover`, 
 ## Example
 
 **Persiapan**
-```Tailwind
+```javascript
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 ```
 
 ### Code Snippet 1: Jarak di semua arah
-```Tailwind
+```javascript
 <div class="grid grid-cols-2 gap-4">
   <div class="bg-blue-200">1</div>
   <div class="bg-blue-200">2</div>
@@ -65,7 +65,7 @@ Secara bawaan hanya varian responsif yang dibuat. Varian lain, seperti `hover`, 
 ```
 
 ### Code Snippet 2: Jarak antar kolom
-```Tailwind
+```javascript
 <div class="grid grid-cols-3 gap-x-8">
   <div class="bg-red-200">A</div>
   <div class="bg-red-200">B</div>
@@ -74,7 +74,7 @@ Secara bawaan hanya varian responsif yang dibuat. Varian lain, seperti `hover`, 
 ```
 
 ### Code Snippet 3: Jarak antar baris
-```Tailwind
+```javascript
 <div class="grid grid-cols-1 gap-y-2">
   <div class="bg-green-200">Satu</div>
   <div class="bg-green-200">Dua</div>
@@ -82,7 +82,7 @@ Secara bawaan hanya varian responsif yang dibuat. Varian lain, seperti `hover`, 
 ```
 
 ### Code Snippet 4: Jarak pada flexbox
-```Tailwind
+```javascript
 <div class="flex gap-6">
   <button class="bg-gray-200">Simpan</button>
   <button class="bg-gray-200">Batal</button>
@@ -90,7 +90,7 @@ Secara bawaan hanya varian responsif yang dibuat. Varian lain, seperti `hover`, 
 ```
 
 ### Code Snippet 5: Jarak responsif 
-```Tailwind
+```javascript
 <div class="grid grid-cols-2 gap-2 md:gap-8">
   <div class="bg-yellow-200">Kiri</div>
   <div class="bg-yellow-200">Kanan</div>
