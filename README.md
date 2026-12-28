@@ -161,7 +161,7 @@ GO
 
 EXEC SearchCustomerName @Keyword ='Horn';
 ```
-### 5. Menghitung jumlah pelanggan per negara
+### Code Snippet 5. Menghitung jumlah pelanggan per negara
 ```sql
 CREATE PROCEDURE CountCustomerByCountry
   @Country nvarchar(50)
@@ -197,7 +197,7 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 | Menjalankan | `EXEC` atau `EXECUTE` |
 | Menghapus | `DROP PROCEDURE` |
 
-## Compability
+## Compatibility
 | Sistem basis data | Dukungan | Cara menjalanka | Catatan |
 |---|---|---|---|
 | SQL Server | Ya | `EXEC` | Sintaks yang digunakan dalam dokumen ini |
@@ -208,9 +208,9 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 | SQLite | Tidak | Tidak tersedia | Logika ditulis di aplikasi |
 
 ## Reference
-Microsoft. (n.d.). *CREATE PROCEDURE (Transact-SQL*. Microsoft Learn. Retrieved December 27,2026, drom https://learn,microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+Microsoft. (n.d.). CREATE PROCEDURE (Transact-SQL). Microsoft Learn. Retrieved December 27, 2026, from https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
 
-W3Schools. (n,d,). *SQL stored procedures*. Retrieved December 27,2026, from https:// www.w3schools.com/sql/sql_stored_procedures.asp
+W3Schools. (n.d.). SQL stored procedures. Retrieved December 27, 2026, from https://www.w3schools.com/sql/sql_stored_procedures.asp
 
 ---
 date: 2026-12-24 09:00:00 +0700
