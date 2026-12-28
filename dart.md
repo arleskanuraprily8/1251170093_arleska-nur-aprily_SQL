@@ -341,7 +341,7 @@ W3Schools. (n.d.).*Dartfactoryconstructors*.Retrived December 27, 2026,from http
 
 ---
 date: 2026-12-24 09:00:00 +0700
-title: Dart Factory Constructor
+title: Dart Getter and Setter
 group: Dart
 sort: 1
 terms: Progamming
