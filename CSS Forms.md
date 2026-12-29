@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24 09:00:00 +0700
+date: 2026-12-28T09:00:00 +0700
 title: CSS Forms
 group: CSS
-sort: 1
-terms: Progamming
+sorts: 46
+terms: Framework
 owner: Arleska Nur Aprily
 description: Cara menghias form HTML dengan CSS beserta contoh.
 ---
@@ -46,7 +46,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ## Example
 
 ### Code Snippet 1: Kolom selebar halaman
-```css
+```html
 <style>
   input { width: 100%; padding: 10px; box-sizing: border-box; }
 </style>
@@ -54,7 +54,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ```
 
 ### Code Snippet 2: Sudut membulat
-```css
+```html
 <style>
   input { border: 2px solid blue; border-radius: 8px; padding: 8px; }
 </style>
@@ -62,7 +62,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ```
 
 ### Code Snippet 3: Warna saat fokus
-```css
+```html
 <style>
   input:focus { background-color: lightyellow; }
 </style>
@@ -70,7 +70,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ```
 
 ### Code Snippet 4: Terxtarea tanpa bisa diubah ukurannya
-```css
+```html
 <style>
   textarea { width: 100%; height: 100px; resize: none; }
 </style>
@@ -78,7 +78,7 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ```
 
 ### Code Snippet 5:Tombol berwarna
-```css
+```html
 <style>
   input[type=submit] {
     background-color: green;
@@ -98,14 +98,14 @@ Dengan media query, label dan input yang semula bersebelahan dapat disusun atas 
 ## Technical Summary
 CSS hanya mengubaah tampilan form, bukan cara kerjanya. `outline: none` menghapus penanda fokus bawaan, sehingga pengguna keyboard sulit melihat posisi mereka. Jika dipakai, sediakan penanda pengganti, misalnya warna `border` pada `:focus`.
 
-## Specifications
+## Spesifications
 | Aspek | Keterangan |
 |---|---|
 | Bahasa | CSS dan HTML |
 | Selector utama | `input[type=...]`, `:focus` |
 | Aturan responsif | `@media` |
 
-## Compatibility
+## Compability
 | Teknologi | Dukungan | Keterangan |
 |---|---|---|
 | Chrome, Firefox, Safari, Edge | Ya | Tampilan bawaan `select` dan tombol bisa sedikit berbeda |
